@@ -11,7 +11,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JLabel;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -235,8 +234,7 @@ public class DisplayArtistAlbumsForm extends javax.swing.JFrame {
             
             // draw form
             setTitle(FirstUpperCase(SearchName) + " - " + NumberOfAlbums.toString() + " albums");            
-            setLocation(new java.awt.Point(200, 200));            
-            //setSize(new Dimension(1200, 350));
+            setLocation(new java.awt.Point(200, 200));                        
             this.pack();
             
         } catch (SQLException ex) {
@@ -272,8 +270,7 @@ public class DisplayArtistAlbumsForm extends javax.swing.JFrame {
                             TableModel.getTableDataAt(i, 1),
                             TableModel.getTableDataAt(i, 2),
                             TableModel.getTableDataAt(i, 3));
-        }
-        db.Close();
+        }        
         JOptionPane.showMessageDialog(null, "Update was successful", "Info", JOptionPane.INFORMATION_MESSAGE);
     }
     

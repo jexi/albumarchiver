@@ -380,7 +380,7 @@ public class Database {
     }
     
     /**
-     * @brief count CD's
+     * @brief count CD's by format
      * @return 
      */
     public ResultSet CountCD() {
@@ -392,9 +392,32 @@ public class Database {
         return DatabaseQuery(query);
     }
     
+    /**
+     * @brief count CD
+     * @return 
+     */
+    public ResultSet CountTotalCD() {
+    
+        String query = "SELECT COUNT(*) AS cnt FROM " + get_table() + " "
+                        + "WHERE " + get_fld_format() + " IN ('CD', '2CD', 'CDs', 'CDR') ";
+        return DatabaseQuery(query);
+    }
+    
     
     /**
-     * @brief count LP's
+     * @brief count LP
+     * @return 
+     */
+    public ResultSet CountTotalLP() {
+    
+        String query = "SELECT COUNT(*) AS cnt FROM " + get_table() + " "
+                        + "WHERE " + get_fld_format() + " IN ('LP', '2LP', 'S') ";
+        return DatabaseQuery(query);
+    }
+    
+    
+    /**
+     * @brief count LP by format 
      * @return 
      */
     public ResultSet CountLP() {
@@ -406,8 +429,20 @@ public class Database {
         return DatabaseQuery(query);
     }
     
+    
     /**
-     * @brief count MC's
+     * @brief count MC
+     * @return 
+     */
+    public ResultSet CountTotalMC() {
+    
+        String query = "SELECT COUNT(*) AS cnt FROM " + get_table() + " "
+                        + "WHERE " + get_fld_format() + " IN ('MC', '2MC') ";
+        return DatabaseQuery(query);
+    }
+    
+    /**
+     * @brief count MC by format
      * @return 
      */
     public ResultSet CountMC() {
@@ -418,6 +453,23 @@ public class Database {
                         + "GROUP BY " + get_fld_format()  + " WITH ROLLUP";        
         return DatabaseQuery(query);
     }
+    
+    
+    /**
+     * @brief get artists with albums >=10 
+     * @return 
+     */
+    public ResultSet getPopularArtists() {
+        
+        String query = "SELECT " + get_fld_artist() + ", COUNT(*) AS num "
+                + "FROM " + get_table()  +  " "
+                + "WHERE " + get_fld_artist() + " NOT IN ('Various','O.S.T.') "
+                + "GROUP BY " + get_fld_artist() + " HAVING NUM >= 10 "
+                + "ORDER by num";        
+        return DatabaseQuery(query);
+        
+    }
+    
     
     /**
      * @brief count all albums and return results in string
@@ -479,6 +531,29 @@ public class Database {
         return DatabaseQuery(query);
         
     }
+    
+    /**
+     * @brief count artist albums 
+     * @param Artist
+     * @return 
+     */
+    private ResultSet CountAlbumByArtist(String Artist) {
+        try {
+            String query = "SELECT COUNT(*) AS cnt FROM " + get_table() + " "
+                             + "WHERE " + get_fld_artist() + "=?";
+            pstatement = connection.prepareStatement(query);
+            pstatement.setString(1, Artist);
+            
+        } catch (SQLException e) {
+            throw new IllegalStateException("Cannot create query", e);
+        }
+        try {
+            result = pstatement.executeQuery();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Query Error! ", e);
+        }
+        return result;
+    }                
             
     /**
      * @brief create database
@@ -605,28 +680,5 @@ public class Database {
     
     public String get_fld_comment() {
         return FLD_COMMENT;
-    }                    
-    
-    /**
-     * @brief count artist albums 
-     * @param Artist
-     * @return 
-     */
-    private ResultSet CountAlbumByArtist(String Artist) {
-        try {
-            String query = "SELECT COUNT(*) AS cnt FROM " + get_table() + " "
-                             + "WHERE " + get_fld_artist() + "=?";
-            pstatement = connection.prepareStatement(query);
-            pstatement.setString(1, Artist);
-            
-        } catch (SQLException e) {
-            throw new IllegalStateException("Cannot create query", e);
-        }
-        try {
-            result = pstatement.executeQuery();
-        } catch (SQLException e) {
-            throw new IllegalStateException("Query Error! ", e);
-        }
-        return result;
-    }                
+    }                            
 }
